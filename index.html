@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formularios de Contacto — Supabase y Airtable</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="forms-grid">
+      <section class="card" aria-labelledby="form-title">
+        <header class="card-header">
+          <span class="badge badge-supabase">Supabase</span>
+          <h1 id="form-title">Formulario de contacto</h1>
+          <p>Completa los siguientes datos para guardarlos en Supabase.</p>
+        </header>
+
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="nombres">Nombres</label>
+            <input
+              type="text"
+              id="nombres"
+              name="nombres"
+              placeholder="Ej. Ana María Pérez"
+              autocomplete="name"
+              required
+            />
+            <span class="error-message" id="error-nombres" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="correo">Correo electrónico</label>
+            <input
+              type="email"
+              id="correo"
+              name="correo"
+              placeholder="Ej. ana@ejemplo.com"
+              autocomplete="email"
+              required
+            />
+            <span class="error-message" id="error-correo" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="edad">Edad</label>
+            <input
+              type="number"
+              id="edad"
+              name="edad"
+              placeholder="Ej. 28"
+              min="1"
+              max="120"
+              step="1"
+              required
+            />
+            <span class="error-message" id="error-edad" aria-live="polite"></span>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="submit-btn" class="btn btn-primary">Enviar Mensaje</button>
+            <button type="reset" class="btn btn-secondary">Limpiar</button>
+          </div>
+        </form>
+
+        <div id="result-box" class="result-box" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <section class="card" aria-labelledby="airtable-form-title">
+        <header class="card-header">
+          <span class="badge badge-airtable">Airtable</span>
+          <h2 id="airtable-form-title" class="card-title">Formulario Airtable</h2>
+          <p>Completa los siguientes datos para guardarlos en Airtable.</p>
+        </header>
+
+        <form id="airtable-form" novalidate>
+          <div class="field">
+            <label for="airtable-nombres">Nombres</label>
+            <input
+              type="text"
+              id="airtable-nombres"
+              name="nombres"
+              placeholder="Ej. Carlos Mendoza"
+              autocomplete="name"
+              required
+            />
+            <span class="error-message" id="error-airtable-nombres" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="airtable-correo">Correo electrónico</label>
+            <input
+              type="email"
+              id="airtable-correo"
+              name="correo"
+              placeholder="Ej. carlos@ejemplo.com"
+              autocomplete="email"
+              required
+            />
+            <span class="error-message" id="error-airtable-correo" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="airtable-edad">Edad</label>
+            <input
+              type="number"
+              id="airtable-edad"
+              name="edad"
+              placeholder="Ej. 30"
+              min="1"
+              step="1"
+              required
+            />
+            <span class="error-message" id="error-airtable-edad" aria-live="polite"></span>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="airtable-submit-btn" class="btn btn-airtable">Enviar</button>
+            <button type="reset" class="btn btn-secondary">Limpiar</button>
+          </div>
+        </form>
+
+        <div id="airtable-result-box" class="result-box" role="status" aria-live="polite" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
